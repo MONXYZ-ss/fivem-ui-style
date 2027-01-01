@@ -15,13 +15,13 @@ You MUST output this exact 7-line brief before emitting HTML/CSS/JSX/Tailwind (e
 
 ```text
 DESIGN BRIEF:
-- Context & Clear Zone: <driving/combat/safe menu + glance time + clear GTA V zones>
-- Silhouette: <screen-specific layout — NOT a generic centered rounded card>
+- Job & Clear Zone: When <situation>, <player> wants to <goal> so that <outcome> | <glance time> | <clear GTA V zones>
+- Silhouette: <screen-specific layout — NOT a generic centered rounded card or equal stat-card grid>
 - Background Pair: <backdrop: transparent|scrim|vignette|scene-media> + <surface: matte|glass|wash|grid|dots|stripe|radar-ring>
-- Palette (90/8/2): <theme token> | 90% matte dark, 8% hairlines/wells, 2% accent on <max 2 elements>
-- Type Scale & Copy: <hero px> vs <body px> (>= 2.2x ratio) | <terse EN header + real TH RP labels>
+- Palette (90/8/2): <theme token> | 90% matte dark (no #000000 fills), 8% hairlines/wells, 2% accent on <= 1 primary CTA + active state (glow <= 2)
+- Type Scale & Copy: <hero px> vs <body px> (>= 2.2x, <= 6 sizes total) | <result-named button + real TH/EN RP copy, no redundant eyebrows>
 - Motion Plan: <enter/exit ms + direction> | <interaction/data feedback> | <idle: still OR active-only> (GPU-only, exit faster than enter)
-- Craft Details (2): <1. structural detail> + <2. micro-interaction/optical detail>
+- Craft Details (2): <1. structural detail (4px grid, nested radius formula)> + <2. micro-interaction/optical detail>
 ```
 
 ## Hard Banlist (Zero Tolerance — Fix Immediately If Present)
@@ -40,6 +40,8 @@ DESIGN BRIEF:
 | Raw Unicode emojis (`🔥 💎 ✨ ⚡ 🚗 💰`) or idle `animate-pulse` / `animate-bounce` | Uniform-stroke inline SVG icons / item PNG slot (`object-fit: contain`), still until hovered/changed |
 | Lazy motion (`transition: all`, slow `> 320ms` menu opens, uncapped list stagger, animating `width`/`height`/`left`/`top`) | Deliberate GPU-only choreography (`transform`, `opacity`, `stroke-dashoffset`), exit ~30% faster than enter, cap stagger at 6 rows, `prefers-reduced-motion` |
 | Defaulting every screen to the exact same glowing cobalt rounded box | Match mood to the server (`monochrome`, `cyan`, `cobalt`, `violet`, `crimson`, `gold`, `teal`, `rose-frame`) and vary silhouette per screen |
+| Equal-size stat-card grids (3–5 identical boxes), redundant ALL-CAPS eyebrows restating the heading, or `border-left` strips on every card | Lead with **1** focal readout + compact `tabular-nums` strip; drop redundant eyebrows; reserve `2px` leading bar strictly for active selected row |
+| Pure `#000000` fills/text, `> 25%` dead space inside a box, `> 1` loud saturated action button, `> 6` chips/badges, or generic `"OK"`/`"Submit"` buttons | Near-black steps (`#0B0E13`), tight `4px`-grid framing, **1** result-named primary CTA (`เบิกรถออกโรงรถ`), inner radius `max(0, R_outer - border - pad)` |
 
 ## Core Visual Physics
 
@@ -56,6 +58,7 @@ DESIGN BRIEF:
 | `references/design-tokens.md` | `:root` surface ladder, 8 `[data-theme]` palettes, background library (backdrops + pure-CSS materials), `clip-path` shapes |
 | `references/module-blueprints.md` | Anatomy for other screens (Inventory, Status HUD, Garage, Auto Farm, Radial/Quick Menu, Settings, Scoreboard, Battlepass, Registration, Dead UI, Notify, ProgBar, TextUI, Loading) |
 | `references/anti-slop-craft.md` | Slop-audit rubric, worked thinking examples, and red flags when restyling an ugly/generic UI |
+| `references/craft-audit.md` | **Measurable floor (`R1–R9`) & clutter limits (`D1–D6`)** — WCAG contrast, `32px` hit area, `4px` grid, nested radius math, fresh-eyes PNG review prompt, and `scripts/craft-check.js` / `scripts/density-check.js` usage |
 | `references/motion-choreography.md` | **Every UI with transitions/states** — easing/timing tokens, per-screen motion signatures, GPU-only keyframes, reduced-motion safety |
 | `references/cef-typography-snippets.md` | Thai+EN font stacks, diacritic fixes, CEF FPS rules, and compact reusable CSS snippets |
 
@@ -65,7 +68,7 @@ Scan your own generated code line-by-line before sending:
 1. Count nested bordered boxes (`rounded-*` + `border`) — **flatten any box-in-box-in-box** into hairline dividers or recessed wells.
 2. Confirm zero hits for: `slate-900`, `#0f172a`, `indigo-`, `from-blue-`, `bg-blue-500/20`, `transform: scale(var`, `transition: all`, `// MK-`, `Welcome to`, `animate-pulse`, `animate-bounce`, emojis.
 3. Confirm glow count ≤ 2, hero-to-body ratio ≥ 2.2×, recessed well darker than panel, deliberate enter/exit/state motion (`prefers-reduced-motion` included, exits faster than enters, stagger capped ≤ 6), Thai `line-height >= 1.45`, and contrast legible over **both** bright GTA V sky and dark night road.
-4. Cut 1 redundant border/label before finalizing.
+4. Cut 1 redundant border/eyebrow/sub-line; when an HTTP preview is available, run `scripts/craft-check.js` (`R1–R6, R9`) and `scripts/density-check.js` (`D1–D6`) via `playwright-cli` and fix every real failure (details in `references/craft-audit.md`).
 
 ## NUI Bridge & Security Boundary
 

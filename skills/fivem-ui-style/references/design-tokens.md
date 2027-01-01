@@ -23,7 +23,7 @@ Include this once at app root:
   --space-5: 24px;
   --space-6: 32px;
 
-  /* Consistent radius grammar */
+  /* Consistent radius grammar (nested inner = max(0, outer - border - padding)) */
   --radius-slot: 4px;
   --radius-control: 4px;
   --radius-card: 8px;
@@ -48,10 +48,10 @@ Include this once at app root:
   --dur-exit: 130ms;
   --dur-data: 240ms;
 
-  /* Semantic feedback (stable across all themes) */
+  /* Semantic feedback (stable across all themes; muted text passes WCAG >= 4.5:1 on L1 #0B0E13) */
   --text-primary: #f8fafc;
-  --text-secondary: rgba(248, 250, 252, 0.68);
-  --text-muted: rgba(248, 250, 252, 0.42);
+  --text-secondary: rgba(248, 250, 252, 0.76);
+  --text-muted: rgba(248, 250, 252, 0.58);
   --success: #34d399;
   --warning: #f59e0b;
   --danger: #f87171;
