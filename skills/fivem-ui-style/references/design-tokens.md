@@ -232,3 +232,80 @@ Use sparingly on primary alert cards or hex/tactical badges when `data-theme="mo
 
 ### Stepped Glowing Header (Banking / Flagship Dashboard)
 Pair a top luminous gradient strip (`radial-gradient(ellipse at top left, var(--accent-glow), transparent 65%)`) with a clean curved bottom-right step/notch that separates the large hero balance from secondary profile/close chips.
+
+---
+
+## 4. Background Selection Library (Choose Every Time)
+
+Pick **one viewport backdrop** + **one panel material** per screen so backgrounds reinforce the gameplay moment instead of repeating the same flat box. All patterns below use pure CSS (zero external images, CEF-safe).
+
+### A. Viewport Backdrops (Behind UI, Over GTA V)
+
+| Option | Use When | CSS |
+|---|---|---|
+| `transparent` | HUD, CarHUD, Status dock, TextUI, Notify, ProgBar | `background: transparent;` |
+| `scrim` | Focused interactive menus (Inventory, Crafting, Garage, Banking, Settings) | `background: rgba(5, 8, 14, 0.45);` |
+| `vignette` | Radial Wheel, Dead UI, dramatic status overlays | `background: radial-gradient(ellipse at center, rgba(5, 8, 14, 0.16) 0%, rgba(5, 8, 14, 0.72) 100%);` |
+| `scene-media` | Loading Screen, Login, Multicharacter, Registration | Full-bleed local image/video + `linear-gradient(180deg, rgba(6,10,16,0.35), rgba(6,10,16,0.82))` |
+
+### B. Panel Surface Materials (Container Background)
+
+```css
+/* 1. Matte — cleanest for dense tables, Banking, Settings, Inventory lists (best FPS) */
+.bg-surface--matte {
+  background: var(--bg-panel);
+}
+
+/* 2. Glass — compact floating cards/docks only; never stack full-screen */
+.bg-surface--glass {
+  background: rgba(12, 17, 24, 0.74);
+  backdrop-filter: blur(8px);
+}
+
+/* 3. Radial Wash — flagship modal shell (single soft accent glow from top) */
+.bg-surface--wash {
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, var(--accent-glow), transparent 70%),
+    var(--bg-panel);
+}
+
+/* 4. Hairline Grid — tactical, Scoreboard, MDT, terminal, blueprint screens */
+.bg-surface--grid {
+  background-color: var(--bg-panel);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 5. Micro-Dots — subtle crafted depth for item grids, maps, config panels */
+.bg-surface--dots {
+  background-color: var(--bg-panel);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* 6. Subtle Diagonal Stripe — header strips, alert tags, racing/garage/restricted bays */
+.bg-surface--stripe {
+  background-color: var(--bg-panel);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.025) 0 6px,
+    transparent 6px 14px
+  );
+}
+```
+
+*(Combine `radar-ring` pseudo-elements from `cef-typography-snippets.md` over `matte` or `wash` behind hero focal stages like Crafting, Friend Code, Auto Farm, or featured Garage vehicles.)*
+
+### Quick Pairing Defaults
+- **Driving / Combat HUD:** `transparent` backdrop + `matte` or compact `glass`
+- **Inventory / Settings:** `scrim` backdrop + `matte` (or subtle `dots`)
+- **Crafting / Garage / Auto Farm:** `scrim` backdrop + `wash` + `radar-ring` focal stage
+- **Banking / Registration:** `scrim` (or `scene-media` for Registration) + `wash` header + clean `matte` body
+- **Scoreboard / MDT / Tactical:** `scrim` backdrop + `grid`
+- **Dead UI / Radial Wheel:** `vignette` backdrop + `transparent` or compact `glass`
+- **Alerts / Garage Bay Strips:** `stripe` reserved strictly for headers/dividers, never behind small body paragraphs
+- **Loading Screen:** `scene-media` backdrop + dark bottom gradient fade
+
+*(Never mix 3+ competing textures on one panel — pick 1 primary material plus at most 1 subtle accent strip.)*

@@ -13,13 +13,17 @@ STOP before writing HTML/CSS/JSX/Tailwind. Think through and commit to this comp
 
 1. **In-Game Context & Sightlines:** What is the player doing when this appears (driving 180 km/h, combat, standing safe, AFK farming)? How fast must it be read (`0.3s` glance HUD vs calm modal)? Keep GTA V's center crosshair, bottom-left minimap, and top-left chat clear when it is a HUD or overlay.
 2. **Screen Silhouette & Focal Gesture:** Pick **one** purposeful silhouette that fits *this* module — do NOT stamp the same rectangle card onto every feature. (Example: 3-wing polygonal cockpit for CarHUD, radar-ring + 45° diamond stage for Crafting, stepped balance header for Banking, quiet ECG line for Dead UI, slim floating pill dock for Status HUD.)
-3. **Color Budget (`90 / 8 / 2`):**
+3. **Background Selection (Backdrop + Panel Surface):** Explicitly choose **both** layers every time — never default blindly to one flat gray box or full-screen blur:
+   - *Viewport backdrop:* `transparent` (HUD/CarHUD/TextUI/Notify), `scrim` (focused modals), `vignette` (Dead UI/radial wheel), or `scene-media` (Loading/Login/Registration).
+   - *Panel material:* `matte` (clean dense menus/forms), `glass` (compact cards with light blur), `wash` (single radial accent glow on flagship headers), `grid`/`dots` (tactical/MDT/Scoreboard), `radar-ring` (focal hero stages), or `stripe` (subtle `<= 4%` diagonal texture on header/alert strips).
+   - Match the choice to the game moment (recipes in `references/design-tokens.md`).
+4. **Color Budget (`90 / 8 / 2`):**
    - `90%` quiet dark matte-translucent surface (`#0C1118`–`#161C26`) with crisp contrast over bright sky *and* night asphalt.
    - `8%` structural hierarchy (1px hairline borders, subtle dividers, muted labels, negative space).
    - `2%` active theme accent (primary CTA, active tab, keycap, single focal glow strip). **If everything glows, nothing feels designed.**
-4. **Typography & In-World Copy:** Pair uppercase geometric EN display headers with concise, natural TH labels/actions. Set `line-height: 1.45+` on Thai text, `tabular-nums` on live digits, and **realistic terse game data** (`14.2 / 40.0 kg`, `ABC 123`, `04:59`) — never marketing fluff, filler paragraphs, or emoji icons.
-5. **1–2 Human Craft Touches:** Name the deliberate micro-details that give the UI soul (e.g., stepped header notch, corner-triangle rarity tag, concentric radar rings behind an empty hero stage, dual-contrast keycap with bottom press shadow, stark scale contrast between a huge readout and a quiet `10px` tracked eyebrow).
-6. **Anti-Slop Pre-Check:** Confirm zero AI-slop tells (full table in `references/anti-slop-craft.md`) before writing code.
+5. **Typography & In-World Copy:** Pair uppercase geometric EN display headers with concise, natural TH labels/actions. Set `line-height: 1.45+` on Thai text, `tabular-nums` on live digits, and **realistic terse game data** (`14.2 / 40.0 kg`, `ABC 123`, `04:59`) — never marketing fluff, filler paragraphs, or emoji icons.
+6. **1–2 Human Craft Touches:** Name the deliberate micro-details that give the UI soul (e.g., stepped header notch, corner-triangle rarity tag, concentric radar rings behind an empty hero stage, dual-contrast keycap with bottom press shadow, stark scale contrast between a huge readout and a quiet `10px` tracked eyebrow).
+7. **Anti-Slop Pre-Check:** Confirm zero AI-slop tells (full table in `references/anti-slop-craft.md`) before writing code.
 
 > **Never skip this gate under pressure.** A fast generic card wastes more time in revisions than 10 seconds of deliberate visual direction.
 
@@ -39,7 +43,7 @@ STOP before writing HTML/CSS/JSX/Tailwind. Think through and commit to this comp
 After writing the UI code, review it with a strict art-director eye and fix issues immediately:
 
 1. **Subtract:** Delete 1 unnecessary wrapper border, redundant badge, or duplicate label that adds clutter without helping the player act faster.
-2. **Dial back glow:** Remove any accent glow/gradient that competes with the primary focal point or CTA.
+2. **Dial back glow & check background contrast:** Remove any accent glow/gradient that competes with the primary focal point or CTA. Verify the chosen viewport backdrop + panel material reads crisply over both bright GTA V sky and dark night asphalt without heavy blur soup.
 3. **Check realism:** Replace any generic English/AI filler text (`"Welcome to..."`, `"Manage your items seamlessly"`) with crisp, believable Thai RP copy.
 4. **Check extremes:** Confirm Thai tone marks won't clip, `999,999,999` / `000` won't shift layout, and `720p` + `21:9` stay unobstructed.
 
@@ -63,7 +67,7 @@ Keep shared structure and swap **one** `data-theme` mood token per server (full 
 | File | Load When |
 |---|---|
 | `references/anti-slop-craft.md` | Reviewing AI-slop tells vs human craft, reading worked design-thinking examples, or auditing an existing ugly/generic UI |
-| `references/design-tokens.md` | Setting up `:root`, switching `[data-theme]`, adding `clip-path` shapes, radar rings, or stepped headers |
+| `references/design-tokens.md` | Setting up `:root`, switching `[data-theme]`, selecting backdrop/panel backgrounds, adding `clip-path` shapes, radar rings, or stepped headers |
 | `references/module-blueprints.md` | Laying out a specific screen (CarHUD, Status HUD, Inventory, Crafting, Garage, Banking, Auto Farm, Radial/Quick Menu, Settings, Scoreboard, Battlepass, Friend Code, Chat Theme, Registration, Dead UI, Notify, ProgBar, TextUI, Loading Screen) |
 | `references/cef-typography-snippets.md` | Picking Thai+EN font stacks, preventing Thai clipping, tuning CEF FPS, ultrawide scaling, or copying CSS recipes |
 
