@@ -11,7 +11,7 @@ Build FiveM NUI that looks like an **art-directed Thai RP game interface**, neve
 
 ## Mandatory Visible `DESIGN BRIEF` (Output Before Code)
 
-You MUST output this exact 6-line brief before emitting HTML/CSS/JSX/Tailwind (even for small edits):
+You MUST output this exact 7-line brief before emitting HTML/CSS/JSX/Tailwind (even for small edits):
 
 ```text
 DESIGN BRIEF:
@@ -20,6 +20,7 @@ DESIGN BRIEF:
 - Background Pair: <backdrop: transparent|scrim|vignette|scene-media> + <surface: matte|glass|wash|grid|dots|stripe|radar-ring>
 - Palette (90/8/2): <theme token> | 90% matte dark, 8% hairlines/wells, 2% accent on <max 2 elements>
 - Type Scale & Copy: <hero px> vs <body px> (>= 2.2x ratio) | <terse EN header + real TH RP labels>
+- Motion Plan: <enter/exit ms + direction> | <interaction/data feedback> | <idle: still OR active-only> (GPU-only, exit faster than enter)
 - Craft Details (2): <1. structural detail> + <2. micro-interaction/optical detail>
 ```
 
@@ -37,6 +38,7 @@ DESIGN BRIEF:
 | Glow on >2 elements (`box-shadow: 0 0 24px` on cards/icons/borders) | **Max 2** subtle glows per screen (focal rim + primary CTA); crisp `1px` hairlines everywhere else |
 | Full-screen `backdrop-filter: blur(16px+)` soup or stacked blurs | Clean dark matte (`0.90–0.94`) or compact blur (`<= 8px`) on small floating widgets only |
 | Raw Unicode emojis (`🔥 💎 ✨ ⚡ 🚗 💰`) or idle `animate-pulse` / `animate-bounce` | Uniform-stroke inline SVG icons / item PNG slot (`object-fit: contain`), still until hovered/changed |
+| Lazy motion (`transition: all`, slow `> 320ms` menu opens, uncapped list stagger, animating `width`/`height`/`left`/`top`) | Deliberate GPU-only choreography (`transform`, `opacity`, `stroke-dashoffset`), exit ~30% faster than enter, cap stagger at 6 rows, `prefers-reduced-motion` |
 | Defaulting every screen to the exact same glowing cobalt rounded box | Match mood to the server (`monochrome`, `cyan`, `cobalt`, `violet`, `crimson`, `gold`, `teal`, `rose-frame`) and vary silhouette per screen |
 
 ## Core Visual Physics
@@ -54,14 +56,15 @@ DESIGN BRIEF:
 | `references/design-tokens.md` | `:root` surface ladder, 8 `[data-theme]` palettes, background library (backdrops + pure-CSS materials), `clip-path` shapes |
 | `references/module-blueprints.md` | Anatomy for other screens (Inventory, Status HUD, Garage, Auto Farm, Radial/Quick Menu, Settings, Scoreboard, Battlepass, Registration, Dead UI, Notify, ProgBar, TextUI, Loading) |
 | `references/anti-slop-craft.md` | Slop-audit rubric, worked thinking examples, and red flags when restyling an ugly/generic UI |
+| `references/motion-choreography.md` | **Every UI with transitions/states** — easing/timing tokens, per-screen motion signatures, GPU-only keyframes, reduced-motion safety |
 | `references/cef-typography-snippets.md` | Thai+EN font stacks, diacritic fixes, CEF FPS rules, and compact reusable CSS snippets |
 
 ## Mandatory Post-Code Diff Check (Before Answering)
 
 Scan your own generated code line-by-line before sending:
 1. Count nested bordered boxes (`rounded-*` + `border`) — **flatten any box-in-box-in-box** into hairline dividers or recessed wells.
-2. Confirm zero hits for: `slate-900`, `#0f172a`, `indigo-`, `from-blue-`, `bg-blue-500/20`, `transform: scale(var`, `// MK-`, `Welcome to`, `animate-pulse`, `animate-bounce`, emojis.
-3. Confirm glow count ≤ 2, hero-to-body ratio ≥ 2.2×, recessed well darker than panel, Thai `line-height >= 1.45`, and contrast legible over **both** bright GTA V sky and dark night road.
+2. Confirm zero hits for: `slate-900`, `#0f172a`, `indigo-`, `from-blue-`, `bg-blue-500/20`, `transform: scale(var`, `transition: all`, `// MK-`, `Welcome to`, `animate-pulse`, `animate-bounce`, emojis.
+3. Confirm glow count ≤ 2, hero-to-body ratio ≥ 2.2×, recessed well darker than panel, deliberate enter/exit/state motion (`prefers-reduced-motion` included, exits faster than enters, stagger capped ≤ 6), Thai `line-height >= 1.45`, and contrast legible over **both** bright GTA V sky and dark night road.
 4. Cut 1 redundant border/label before finalizing.
 
 ## NUI Bridge & Security Boundary

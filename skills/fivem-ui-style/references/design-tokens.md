@@ -38,10 +38,15 @@ Include this once at app root:
   --z-tooltip: 80;
   --z-alert: 90;
 
-  /* Motion (compositor-friendly only) */
-  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion (game-tuned GPU-only curves; exit ~30% faster than enter) */
+  --ease-in-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-ui: cubic-bezier(0.4, 0, 1, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 90ms;
   --dur-fast: 140ms;
-  --dur-med: 220ms;
+  --dur-enter: 200ms;
+  --dur-exit: 130ms;
+  --dur-data: 240ms;
 
   /* Semantic feedback (stable across all themes) */
   --text-primary: #f8fafc;
