@@ -22,6 +22,10 @@ Scan every design and diff against this table. If two or more slop tells appear,
 | Uniform padding/margins ignoring game rhythm | Wastes screen space or clips at `720p` | Tight data grouping inside sections, generous breathing room around focal hero stages, edge-anchored safe margins |
 | Idle bouncing/pulsing animations on buttons & icons | Distracts during RP and wastes frame budget | Still by default; crisp `140ms` `transform`/`opacity` response on hover, press, open, and state change |
 | Same flat `#0f172a` or `backdrop-blur-xl` background pasted on every screen | Ignores gameplay visibility and makes every module feel identical | Choose **viewport backdrop + panel material** deliberately per screen (`transparent`/`scrim`/`vignette`/`scene-media` + `matte`/`glass`/`wash`/`grid`/`dots`/`stripe`/`radar-ring`) |
+| Box-in-box-in-box (`rounded-2xl` → `rounded-xl` → `rounded-lg`, all bordered) | Classic nested SaaS card soup | Max 1 outer container; divide inside with **fading `1px` hairlines** and **recessed L2 wells** (`rgba(3,5,8,0.60)` + inset shadow) |
+| `transform: scale(var(--ui-scale))` on whole modals | Blurs text and softens `1px` borders in CEF | Pixel-sharp `clamp()` font sizes + `min()`/`vw`/`vh` dimensions |
+| Corny AI sci-fi filler (`// MK-II`, `SYSTEM // ONLINE`, `OUTPUT //`, `PROTOCOL`) | Instant LLM giveaway | Real terse RP labels (`CRAFTING`, `โต๊ะคราฟต์`, `อัตราสำเร็จ`, `ABC 123`) |
+| Weak scale contrast (`18px` title / `14px` body, uniform `gap: 16px`) | Flat eye path; feels templated | **≥ 2.2–2.5×** hero-to-body ratio + asymmetric gaps (`4px` / `10px` / `28px`) |
 | Unaligned `1px` ticks, wobbly digits, clipped Thai tone marks | Immediately breaks perceived craft | `tabular-nums` + fixed `ch` widths, crisp optical alignment, `line-height: 1.45+` on Thai pills/buttons/tabs |
 
 ---

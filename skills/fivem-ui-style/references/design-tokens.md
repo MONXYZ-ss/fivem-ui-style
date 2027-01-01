@@ -10,27 +10,24 @@ Include this once at app root:
 
 ```css
 :root {
-  /* Responsive scale (720p -> 4K / 21:9) */
-  --ui-scale: clamp(0.8, 0.55vw + 0.35vh, 1.3);
-
-  /* Typography */
+  /* Typography (scale with clamp(), NEVER transform: scale() on whole modals!) */
   --font-display: "Chakra Petch", "Rajdhani", "Kanit", system-ui, sans-serif;
   --font-body: "IBM Plex Sans Thai", "Noto Sans Thai", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Spacing rhythm */
+  /* Spacing rhythm (asymmetric: tight clusters, wide zone breaks) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
+  --space-5: 24px;
+  --space-6: 32px;
 
   /* Consistent radius grammar */
-  --radius-slot: 8px;
-  --radius-control: 6px;
-  --radius-card: 10px;
-  --radius-modal: 14px;
+  --radius-slot: 4px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-modal: 12px;
   --radius-pill: 999px;
 
   /* Elevation & z-index layers */
@@ -48,27 +45,31 @@ Include this once at app root:
 
   /* Semantic feedback (stable across all themes) */
   --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --success: #22c55e;
+  --text-secondary: rgba(248, 250, 252, 0.68);
+  --text-muted: rgba(248, 250, 252, 0.42);
+  --success: #34d399;
   --warning: #f59e0b;
-  --danger: #ef4444;
+  --danger: #f87171;
   --danger-strong: #e02424;
-  --info: #0ea5e9;
-  --transfer: #a855f7;
+  --info: #38bdf8;
+  --transfer: #c084fc;
 
-  /* Default theme (cobalt) */
-  --bg-panel: rgba(12, 17, 24, 0.88);
-  --bg-card: rgba(18, 25, 35, 0.94);
-  --bg-elevated: rgba(26, 36, 50, 0.96);
-  --bg-scrim: rgba(5, 8, 14, 0.45);
-  --accent: #0088ff;
-  --accent-bright: #0ea5e9;
+  /* 3-level surface ladder (default theme: cobalt — restrained glow!) */
+  --bg-scrim: rgba(4, 6, 9, 0.54);
+  --bg-panel: rgba(11, 14, 19, 0.94);     /* L1 primary plane */
+  --bg-well: rgba(3, 5, 8, 0.60);         /* L2 recessed slot/input/track */
+  --bg-raised: #161c26;                   /* L3 active row/keycap/control */
+  --well-inset: inset 0 2px 10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.20);
+  --accent: #0ea5e9;
+  --accent-bright: #38bdf8;
   --accent-rgb: 14, 165, 233;
-  --accent-glow: rgba(14, 165, 233, 0.28);
-  --border-subtle: rgba(14, 165, 233, 0.20);
-  --border-neutral: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(14, 165, 233, 0.68);
+  --accent-glow: rgba(14, 165, 233, 0.16);
+  --border-subtle: rgba(14, 165, 233, 0.22);
+  --border-neutral: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(14, 165, 233, 0.62);
   --ring-subtle: rgba(255, 255, 255, 0.055);
 }
 ```
@@ -82,111 +83,109 @@ Apply one attribute on `<html>` or root wrapper (`<html data-theme="cyan">`). Al
 ```css
 /* 1. Electric Cobalt (Default flagship RP) */
 [data-theme="cobalt"] {
-  --bg-panel: rgba(12, 17, 24, 0.88);
-  --bg-card: rgba(18, 25, 35, 0.94);
-  --bg-elevated: rgba(26, 36, 50, 0.96);
-  --accent: #0088ff;
-  --accent-bright: #0ea5e9;
+  --bg-panel: rgba(11, 14, 19, 0.94);
+  --bg-well: rgba(3, 5, 8, 0.60);
+  --bg-raised: #161c26;
+  --accent: #0ea5e9;
+  --accent-bright: #38bdf8;
   --accent-rgb: 14, 165, 233;
-  --accent-glow: rgba(14, 165, 233, 0.28);
-  --border-subtle: rgba(14, 165, 233, 0.20);
-  --border-strong: rgba(14, 165, 233, 0.68);
+  --accent-glow: rgba(14, 165, 233, 0.16);
+  --border-subtle: rgba(14, 165, 233, 0.22);
+  --border-strong: rgba(14, 165, 233, 0.62);
 }
 
 /* 2. Electric Cyan (Sleek modern / high-tech city) */
 [data-theme="cyan"] {
-  --bg-panel: rgba(12, 18, 25, 0.88);
-  --bg-card: rgba(17, 25, 35, 0.94);
-  --bg-elevated: rgba(24, 36, 50, 0.96);
+  --bg-panel: rgba(10, 14, 19, 0.94);
+  --bg-well: rgba(2, 5, 8, 0.62);
+  --bg-raised: #141d26;
   --accent: #00b8d9;
   --accent-bright: #00e5ff;
   --accent-rgb: 0, 229, 255;
-  --accent-glow: rgba(0, 229, 255, 0.26);
+  --accent-glow: rgba(0, 229, 255, 0.15);
   --border-subtle: rgba(0, 229, 255, 0.20);
-  --border-strong: rgba(0, 229, 255, 0.70);
+  --border-strong: rgba(0, 229, 255, 0.62);
 }
 
 /* 3. Luminous Violet (Nightlife / cyber / competitive) */
 [data-theme="violet"] {
-  --bg-panel: rgba(14, 13, 26, 0.89);
-  --bg-card: rgba(22, 19, 40, 0.94);
-  --bg-elevated: rgba(32, 27, 56, 0.96);
-  --accent: #7c3aed;
+  --bg-panel: rgba(14, 13, 22, 0.94);
+  --bg-well: rgba(5, 4, 10, 0.64);
+  --bg-raised: #1c192c;
+  --accent: #8b5cf6;
   --accent-bright: #a855f7;
   --accent-rgb: 168, 85, 247;
-  --accent-glow: rgba(139, 92, 246, 0.30);
+  --accent-glow: rgba(139, 92, 246, 0.18);
   --border-subtle: rgba(168, 85, 247, 0.22);
-  --border-strong: rgba(139, 92, 246, 0.72);
-  --text-muted: #a5b4fc;
+  --border-strong: rgba(139, 92, 246, 0.64);
 }
 
 /* 4. Tactical Monochrome (Minimalist / police / military) */
 [data-theme="monochrome"] {
-  --bg-panel: rgba(14, 16, 20, 0.91);
-  --bg-card: rgba(20, 23, 29, 0.94);
-  --bg-elevated: rgba(30, 34, 42, 0.96);
-  --accent: #e2e8f0;
+  --bg-panel: rgba(11, 13, 17, 0.94);
+  --bg-well: rgba(3, 4, 7, 0.62);
+  --bg-raised: #171b22;
+  --accent: #f4f4f5;
   --accent-bright: #ffffff;
-  --accent-rgb: 241, 245, 249;
-  --accent-glow: rgba(255, 255, 255, 0.14);
-  --border-subtle: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.56);
-  --text-muted: #9ca3af;
+  --accent-rgb: 244, 244, 245;
+  --accent-glow: rgba(255, 255, 255, 0.10);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.42);
 }
 
 /* 5. Vivid Crimson (Gang / street / racing) */
 [data-theme="crimson"] {
-  --bg-panel: rgba(15, 14, 18, 0.90);
-  --bg-card: rgba(23, 21, 27, 0.94);
-  --bg-elevated: rgba(34, 28, 36, 0.96);
+  --bg-panel: rgba(14, 12, 16, 0.94);
+  --bg-well: rgba(5, 4, 6, 0.64);
+  --bg-raised: #201920;
   --accent: #e11d48;
   --accent-bright: #f43f5e;
   --accent-rgb: 244, 63, 94;
-  --accent-glow: rgba(225, 29, 72, 0.28);
+  --accent-glow: rgba(225, 29, 72, 0.16);
   --border-subtle: rgba(244, 63, 94, 0.22);
-  --border-strong: rgba(225, 29, 72, 0.76);
+  --border-strong: rgba(225, 29, 72, 0.64);
 }
 
 /* 6. Luxury Amber Gold (VIP / casino / high-roller) */
 [data-theme="gold"] {
-  --bg-panel: rgba(18, 16, 14, 0.91);
-  --bg-card: rgba(27, 23, 19, 0.94);
-  --bg-elevated: rgba(38, 32, 25, 0.96);
+  --bg-panel: rgba(15, 13, 11, 0.94);
+  --bg-well: rgba(5, 4, 3, 0.64);
+  --bg-raised: #221d17;
   --accent: #d97706;
   --accent-bright: #facc15;
   --accent-rgb: 250, 204, 21;
-  --accent-glow: rgba(245, 158, 11, 0.26);
-  --border-subtle: rgba(250, 204, 21, 0.22);
-  --border-strong: rgba(217, 119, 6, 0.76);
+  --accent-glow: rgba(245, 158, 11, 0.16);
+  --border-subtle: rgba(250, 204, 21, 0.20);
+  --border-strong: rgba(217, 119, 6, 0.64);
 }
 
 /* 7. Mint Teal (Clean utility / medical / coastal) */
 [data-theme="teal"] {
-  --bg-panel: rgba(11, 20, 23, 0.89);
-  --bg-card: rgba(16, 29, 34, 0.94);
-  --bg-elevated: rgba(24, 42, 49, 0.96);
+  --bg-panel: rgba(10, 16, 18, 0.94);
+  --bg-well: rgba(2, 6, 8, 0.62);
+  --bg-raised: #142227;
   --accent: #14b8a6;
   --accent-bright: #2dd4bf;
   --accent-rgb: 45, 212, 191;
-  --accent-glow: rgba(45, 212, 191, 0.25);
+  --accent-glow: rgba(45, 212, 191, 0.15);
   --border-subtle: rgba(45, 212, 191, 0.20);
-  --border-strong: rgba(20, 184, 166, 0.70);
+  --border-strong: rgba(20, 184, 166, 0.62);
 }
 
 /* 8. Rose Frame (Cozy / community city — bright outer frame, dark inner core) */
 [data-theme="rose-frame"] {
   --frame-outer: #f9a8d4;
   --frame-border: #f472b6;
-  --bg-panel: rgba(36, 26, 32, 0.93);
-  --bg-card: rgba(48, 34, 42, 0.95);
-  --bg-elevated: rgba(62, 44, 54, 0.97);
+  --bg-panel: rgba(30, 22, 27, 0.95);
+  --bg-well: rgba(14, 9, 12, 0.64);
+  --bg-raised: #3a2933;
   --accent: #f472b6;
   --accent-bright: #f9a8d4;
   --accent-secondary: #fcd34d;
   --accent-rgb: 244, 114, 182;
-  --accent-glow: rgba(244, 114, 182, 0.28);
-  --border-subtle: rgba(249, 168, 212, 0.28);
-  --border-strong: rgba(244, 114, 182, 0.82);
+  --accent-glow: rgba(244, 114, 182, 0.18);
+  --border-subtle: rgba(249, 168, 212, 0.26);
+  --border-strong: rgba(244, 114, 182, 0.72);
 }
 ```
 

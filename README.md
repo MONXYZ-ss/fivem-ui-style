@@ -4,8 +4,9 @@ Human-crafted FiveM NUI design system skill for **Claude Code**, **Codex**, **Ge
 
 ## What's Included
 
-- [`skills/fivem-ui-style/SKILL.md`](skills/fivem-ui-style/SKILL.md) — Mandatory Design Thinking Gate, **background selection** (viewport backdrop + panel material), `90/8/2` color budget, anti-slop rules, post-code self-critique, theme selector (`cobalt`, `cyan`, `violet`, `monochrome`, `crimson`, `gold`, `teal`, `rose-frame`), and CEF/Thai+EN guardrails
-- [`skills/fivem-ui-style/references/anti-slop-craft.md`](skills/fivem-ui-style/references/anti-slop-craft.md) — AI-slop tells vs human-crafted replacements, worked design-thinking examples (CarHUD, Crafting, Banking), and self-critique red flags
+- [`skills/fivem-ui-style/SKILL.md`](skills/fivem-ui-style/SKILL.md) — Visible `DESIGN BRIEF` contract, hard CSS/Tailwind AI-slop banlist, 3-level surface ladder, background selection, `90/8/2` color budget, post-code diff audit, and theme selector
+- [`skills/fivem-ui-style/references/gold-standard-examples.md`](skills/fivem-ui-style/references/gold-standard-examples.md) — 3 complete zero-slop HTML+CSS reference screens (Crafting Workbench, 3-Wing CarHUD, Stepped Banking) to anchor real game UI proportions
+- [`skills/fivem-ui-style/references/anti-slop-craft.md`](skills/fivem-ui-style/references/anti-slop-craft.md) — AI-slop tells vs human-crafted replacements, worked design-thinking examples, and self-critique red flags
 - [`skills/fivem-ui-style/references/design-tokens.md`](skills/fivem-ui-style/references/design-tokens.md) — Shared `:root` tokens, all 8 `[data-theme]` palettes, background library (backdrops + pure-CSS surface materials), and shape grammar
 - [`skills/fivem-ui-style/references/module-blueprints.md`](skills/fivem-ui-style/references/module-blueprints.md) — Layout blueprints for CarHUD, Status HUD, Inventory, Crafting, Garage, Banking, Auto Farm, Radial/Quick Menu, Settings, Scoreboard, Registration, Dead UI, Notify, ProgBar, TextUI, and Loading Screen
 - [`skills/fivem-ui-style/references/cef-typography-snippets.md`](skills/fivem-ui-style/references/cef-typography-snippets.md) — Thai+EN font pairing, diacritic clipping fix, CEF performance rules, and reusable CSS snippets

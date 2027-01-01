@@ -135,16 +135,17 @@ Performance checklist:
   border: 1px solid var(--ring-subtle);
   pointer-events: none;
 }
-.stage-rings::before { width: 150px; height: 150px; }
-.stage-rings::after  { width: 220px; height: 220px; }
+.stage-rings::before { width: 196px; height: 196px; }
+.stage-rings::after  { width: 276px; height: 276px; border-style: dashed; }
 
 .diamond-frame {
-  width: 68px;
-  height: 68px;
+  width: 112px;
+  height: 112px;
   display: grid;
   place-items: center;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
+  background: var(--bg-well);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--well-inset);
   transform: rotate(45deg);
 }
 .diamond-frame > * { transform: rotate(-45deg); }
@@ -167,20 +168,21 @@ Performance checklist:
 .slot {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: var(--bg-card);
-  border: 1px solid var(--border-neutral);
+  background: var(--bg-well);
+  box-shadow: var(--well-inset);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-slot);
   transition: border-color var(--dur-fast) var(--ease-snappy);
 }
-.slot:hover { border-color: var(--border-strong); }
+.slot:hover { border-color: var(--hairline-strong); }
 .slot[data-rarity="bonus"]::after {
   content: "";
   position: absolute;
   top: 0; right: 0;
-  width: 14px; height: 14px;
+  width: 11px; height: 11px;
   background: var(--accent-bright);
   clip-path: polygon(100% 0, 0 0, 100% 100%);
-  border-top-right-radius: 7px;
+  border-top-right-radius: 3px;
 }
 ```
 
