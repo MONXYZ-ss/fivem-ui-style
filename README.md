@@ -1,14 +1,15 @@
 # fivem-ui-style
 
-Unified FiveM NUI design system skill for **Claude Code**, **Codex**, **Gemini CLI**, and **Antigravity**.
+Human-crafted FiveM NUI design system skill for **Claude Code**, **Codex**, **Gemini CLI**, and **Antigravity** — built to prevent generic AI slop and force deliberate visual direction on every UI task.
 
 ## What's Included
 
-- [`skills/fivem-ui-style/SKILL.md`](skills/fivem-ui-style/SKILL.md) — Core visual rules, theme selector (`cobalt`, `cyan`, `violet`, `monochrome`, `crimson`, `gold`, `teal`, `rose-frame`), and CEF/Thai+EN guardrails
+- [`skills/fivem-ui-style/SKILL.md`](skills/fivem-ui-style/SKILL.md) — Mandatory Design Thinking Gate, `90/8/2` color budget, anti-slop rules, post-code self-critique, theme selector (`cobalt`, `cyan`, `violet`, `monochrome`, `crimson`, `gold`, `teal`, `rose-frame`), and CEF/Thai+EN guardrails
+- [`skills/fivem-ui-style/references/anti-slop-craft.md`](skills/fivem-ui-style/references/anti-slop-craft.md) — AI-slop tells vs human-crafted replacements, worked design-thinking examples (CarHUD, Crafting, Banking), and self-critique red flags
 - [`skills/fivem-ui-style/references/design-tokens.md`](skills/fivem-ui-style/references/design-tokens.md) — Shared `:root` tokens, all 8 `[data-theme]` palettes, and shape grammar
 - [`skills/fivem-ui-style/references/module-blueprints.md`](skills/fivem-ui-style/references/module-blueprints.md) — Layout blueprints for CarHUD, Status HUD, Inventory, Crafting, Garage, Banking, Auto Farm, Radial/Quick Menu, Settings, Scoreboard, Registration, Dead UI, Notify, ProgBar, TextUI, and Loading Screen
 - [`skills/fivem-ui-style/references/cef-typography-snippets.md`](skills/fivem-ui-style/references/cef-typography-snippets.md) — Thai+EN font pairing, diacritic clipping fix, CEF performance rules, and reusable CSS snippets
-- [`rules/fivem-ui-style.md`](rules/fivem-ui-style.md) — Short always-on rule snippet to drop into `CLAUDE.md`, `GEMINI.md`, or `AGENTS.md`
+- [`rules/fivem-ui-style.md`](rules/fivem-ui-style.md) — Short always-on rule snippet for `CLAUDE.md`, `GEMINI.md`, or `AGENTS.md`
 
 ## Install
 
@@ -29,4 +30,4 @@ Zip the `skills/fivem-ui-style/` folder (so the archive root contains `fivem-ui-
 
 ## Quick Usage
 
-Ask your AI normally — e.g. *"Build a FiveM crafting UI in React"* or *"Restyle this CarHUD with `data-theme="cyan"`"*. The skill applies the unified layout DNA, Thai diacritic spacing, `tabular-nums`, and CEF-safe CSS automatically.
+Ask your AI normally — e.g. *"Build a FiveM crafting UI in React"* or *"Restyle this CarHUD with `data-theme="cyan"`"*. The AI stops to plan context, sightlines, silhouette, `90/8/2` accent budget, and human craft details before writing code, then critiques the result to strip AI slop.

@@ -2,9 +2,8 @@
 
 Whenever creating, editing, restyling, or reviewing any FiveM NUI interface (HUD, CarHUD, Inventory, Crafting, Garage, Banking, Auto Farm, Radial/Quick Menu, Settings, Scoreboard, Battlepass, Registration, Dead UI, Loading Screen, Notify, ProgBar, or TextUI), ALWAYS load and follow the `fivem-ui-style` skill (`SKILL.md` + matching `references/*.md`).
 
-Quick non-negotiables:
-- Use the unified dark-translucent design system (default `data-theme="cobalt"`; swap only the mood token to match the server: `cyan`, `violet`, `monochrome`, `crimson`, `gold`, `teal`, `rose-frame`).
-- Keep consistent chrome across screens: `1px` accent-tinted border, `2px` top luminous strip on modals, `3px` left accent bar on section headers, uppercase EN headers + concise TH labels, `tabular-nums` for live digits, dual-contrast keycaps (`[E]`/`[TAB]` accent, `[X]`/`[ESC]` red).
-- Set `line-height: 1.45` minimum on Thai text/pills/buttons so vowels and tone marks never clip.
-- Keep `html, body` transparent, `overflow: hidden`, `pointer-events: none` on HUD roots, GPU-only `transform`/`opacity` motion, and edge-anchored responsive layout (`720p`–`21:9`).
-- Bundle fonts/assets locally in `fxmanifest.lua` `files` and treat NUI strictly as untrusted UX (never `innerHTML`/`{@html}`/`v-html`; clear `SetNuiFocus(false, false)` on close/stop; validate value actions server-side).
+Think like a human game UI designer — NEVER emit generic AI slop:
+1. **Before writing code**, commit to a brief design intent: (a) GTA V context & sightline clearance, (b) screen-specific silhouette (not the same stamped card for every module), (c) `90 / 8 / 2` color budget (matte dark surface / quiet hairline structure / sparse accent glow), (d) EN display + TH body with realistic terse RP data, (e) 1–2 deliberate human craft details.
+2. **Reject AI-slop tells:** no generic SaaS/Tailwind cards pasted over gameplay, no rainbow/multi-accent gradient spam, no stacked full-screen blur soup, no glowing-everything, no raw emoji icons (use uniform SVG/item art), no marketing filler copy, no idle bouncing animations.
+3. **Keep server-wide harmony:** one `data-theme` mood token (default `cobalt`; or `cyan`, `violet`, `monochrome`, `crimson`, `gold`, `teal`, `rose-frame`), consistent hairlines, dual-contrast keycaps (`[E]`/`[TAB]` accent, `[X]`/`[ESC]` red), `tabular-nums` for live digits, Thai `line-height: 1.45+` (no clipped tone marks), transparent `overflow: hidden` canvas, `pointer-events: none` on HUD roots, GPU-only `transform`/`opacity` motion, edge-anchored `720p`–`21:9` layout, and local `fxmanifest.lua` assets.
+4. **Before finalizing**, run a quick art-director critique: cut 1 redundant border/label, dial back competing glow, verify realistic TH/EN labels, Thai diacritic clearance, and NUI security (`SetNuiFocus(false, false)` on close/stop, no raw HTML sinks, validate value actions server-side).
