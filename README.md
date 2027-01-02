@@ -5,7 +5,7 @@ Human-crafted FiveM NUI design system skill for **Claude Code**, **Codex**, **Ge
 ## What's Included
 
 - [`skills/fivem-ui-style/SKILL.md`](skills/fivem-ui-style/SKILL.md) — Visible `DESIGN BRIEF` contract, hard CSS/Tailwind AI-slop banlist, 3-level surface ladder, background selection, `90/8/2` color budget, post-code diff audit, and theme selector
-- [`skills/fivem-ui-style/references/gold-standard-examples.md`](skills/fivem-ui-style/references/gold-standard-examples.md) — 3 complete zero-slop HTML+CSS reference screens (Crafting Workbench, 3-Wing CarHUD, Stepped Banking) to anchor real game UI proportions
+- [`skills/fivem-ui-style/references/gold-standard-examples.md`](skills/fivem-ui-style/references/gold-standard-examples.md) — 4 complete zero-slop HTML+CSS reference screens (Crafting Workbench, 3-Wing CarHUD, Stepped Banking, Grounded Vehicle Garage Bay) to anchor real game UI proportions
 - [`skills/fivem-ui-style/references/motion-choreography.md`](skills/fivem-ui-style/references/motion-choreography.md) — Game-tuned easing/timing tokens, per-screen motion signatures, GPU-only keyframes, and `prefers-reduced-motion` safety
 - [`skills/fivem-ui-style/references/craft-audit.md`](skills/fivem-ui-style/references/craft-audit.md) — Job-first framing, measurable floor (`R1–R9`), clutter limits (`D1–D6`), nested corner radius math, fresh-eyes screenshot review prompt, and audit script usage
 - [`skills/fivem-ui-style/scripts/craft-check.js`](skills/fivem-ui-style/scripts/craft-check.js) & [`density-check.js`](skills/fivem-ui-style/scripts/density-check.js) — Automated DOM checks for contrast, hit areas, accent count, fonts, tables, nesting, and clutter (`playwright-cli eval`)

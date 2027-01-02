@@ -414,3 +414,80 @@ Study these three complete HTML+CSS references **before writing any FiveM NUI**.
 ```
 
 *Notice:* Calm typography-driven hierarchy (`48px` balance vs `13px` labels — **3.7:1 ratio**), hairline rows instead of boxed cards, quiet single accent wash ONLY on the balance header, zero glowing boxes!
+
+---
+
+## Reference 4: Vehicle Garage Bay (`obsidian` + Amber Accent — Grounded PNG Stage, Zero Mud)
+
+*Key anti-slop rules shown here:* Neutral obsidian L1 (`#0C0E12`, **never muddy brown `#3b2010`**), `mask-image` scroll fade on the fleet grid, dark L3 active tile with crisp `1px` amber rim (**never a solid brown blob**), **grounded PNG stage** (`overflow: hidden` + contact shadow ellipse + subtle floor spotlight so cars never float or leak outside the panel!), **equal-size** fuel/engine rings, **numeric `tabular-nums` stat bars**, clickable recessed `เปิดในรถ` / `เปิดท้ายรถ` wells, and crisp `4px` primary button with `[E]` keycap (**never a candy gradient pill**).
+
+```css
+.garage-shell {
+  width: min(1080px, 94vw);
+  height: min(610px, 86vh);
+  display: grid;
+  grid-template-columns: 1.18fr 410px;
+  background: rgba(12, 14, 18, 0.94);          /* neutral obsidian — NOT muddy tinted brown */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;                             /* never let vehicle PNG poke outside panel */
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Scrollable fleet grid with clean bottom fade mask (never hard-slice bottom cars) */
+.fleet-scroll {
+  overflow-y: auto;
+  padding: 4px 20px 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+.veh-tile {
+  position: relative; display: grid; gap: 6px; padding: 10px;
+  background: rgba(4, 6, 9, 0.56);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px; text-align: left; cursor: pointer;
+}
+/* Active tile stays DARK — razor 1px accent rim + subtle 2px top accent (no solid brown blob!) */
+.veh-tile.is-active {
+  background: #171a20;
+  border-color: rgba(245, 158, 11, 0.78);
+  box-shadow: inset 0 2px 0 #f59e0b, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.veh-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; pointer-events: none; }
+
+/* Right showcase bay: grounded floor shadow + soft overhead spotlight (zero sticker look!) */
+.bay-stage {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center; min-height: 220px; padding: 16px 24px 28px;
+  background: radial-gradient(ellipse 68% 48% at 50% 68%, rgba(245, 158, 11, 0.10), transparent 72%);
+}
+.bay-stage::after {
+  content: ""; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  width: 72%; height: 22px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, transparent 72%);
+  pointer-events: none;
+}
+.bay-stage img { position: relative; z-index: 1; width: 100%; max-height: 180px; object-fit: contain; }
+
+/* Equal-size gauges (72 & 88 match identically!) + stat rows with tabular numbers */
+.gauge-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.gauge { width: 76px; height: 76px; display: grid; place-items: center; position: relative; }
+.stat-line {
+  display: grid; grid-template-columns: 64px 1fr 28px; align-items: center; gap: 10px;
+  font-size: 12px; line-height: 1.45;
+}
+.stat-line b { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Architectural primary button (4px radius + [E] keycap — NEVER a glossy candy pill!) */
+.btn-spawn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 11px 22px; border: 0; border-radius: 4px; cursor: pointer;
+  background: #f59e0b; color: #0b0d11; font-weight: 700; font-size: 14px; line-height: 1.45;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+```

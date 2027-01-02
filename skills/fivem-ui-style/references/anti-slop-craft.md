@@ -26,6 +26,13 @@ Scan every design and diff against this table. If two or more slop tells appear,
 | `transform: scale(var(--ui-scale))` on whole modals | Blurs text and softens `1px` borders in CEF | Pixel-sharp `clamp()` font sizes + `min()`/`vw`/`vh` dimensions |
 | Corny AI sci-fi filler (`// MK-II`, `SYSTEM // ONLINE`, `OUTPUT //`, `PROTOCOL`) | Instant LLM giveaway | Real terse RP labels (`CRAFTING`, `โต๊ะคราฟต์`, `อัตราสำเร็จ`, `ABC 123`) |
 | Weak scale contrast (`18px` title / `14px` body, uniform `gap: 16px`) | Flat eye path; feels templated | **≥ 2.2–2.5×** hero-to-body ratio + asymmetric gaps (`4px` / `10px` / `28px`) |
+| **Muddy tinted panel fill** (washing whole panel into brown/orange/olive `#3b2010`) | Looks cheap, dirty, and low-contrast | Keep L1 **neutral rich obsidian/graphite** (`#0B0E13`–`#12151B`); spend theme color ONLY on crisp hairlines, active bar, & 1 CTA |
+| **Solid-color active grid tile** (whole box filled orange/brown/blue blob) | Heavy, noisy, overwhelms the vehicle/item PNG | Keep active tile dark L3 raised + **`1px` crisp accent border + top/bottom thin indicator** |
+| **Candy gradient pill CTA** (`border-radius: 999px` glossy orange/blue gradient) | Looks like a 2018 mobile gacha / web template | Crisp **`4–6px` architectural button**, flat solid accent + `1px` specular top edge + `[E]` keycap |
+| **Floating ungrounded PNG leaking past panel edge** | Stickers pasted on bare wall with zero depth | Contain inside `overflow: hidden` safe stage + **elliptical contact shadow + subtle floor spotlight/pedestal + faint hairline bay mark** |
+| **Mismatched gauges (`72` bigger than `88`) & numberless stat bars** | Broken visual balance; unreadable at a glance | Identical ring diameters + uniform `stroke-width` + **right-aligned `tabular-nums` values** on every stat bar |
+| **Hard-sliced bottom row in scroll grid** | Looks broken / cut off mid-car | Add **`mask-image: linear-gradient(to bottom, #000 84%, transparent)`** + quiet scrollbar |
+| **Weak lowercase header (`main garage`) & clashing coral heart emoji** | Zero typographic conviction; cheap icon mismatch | Strong uppercase EN / crisp TH title hierarchy + uniform monochrome SVG icons (`currentColor`, accent only when active) |
 | Unaligned `1px` ticks, wobbly digits, clipped Thai tone marks | Immediately breaks perceived craft | `tabular-nums` + fixed `ch` widths, crisp optical alignment, `line-height: 1.45+` on Thai pills/buttons/tabs |
 
 ---
